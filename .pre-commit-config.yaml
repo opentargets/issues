@@ -1,0 +1,23 @@
+# Checks for the issue templates in .github/ISSUE_TEMPLATE.
+#
+# These checks also run on GitHub (.github/workflows/validate-issue-templates.yml),
+# because most edits to this repo are made in GitHub's web editor, where local hooks never run.
+#
+# To run them locally:
+#   pip install pre-commit        # or: uv tool install pre-commit
+#   pre-commit install            # run automatically on every commit
+#   pre-commit run --all-files    # run once on the whole repo
+repos:
+  # Checks issue forms (and config.yml, if added) against GitHub's issue forms JSON schema.
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.40.0
+    hooks:
+      - id: check-github-issue-forms
+      - id: check-github-issue-config
+
+  # Catches unquoted yes/no/on/off, which GitHub reads as booleans and the schema check misses.
+  # Settings are in .yamllint.yml.
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
