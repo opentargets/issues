@@ -1,0 +1,202 @@
+name: OBAM data request
+description: Request a new dataset (GWAS, molQTL, gene burden, …) for the Open Brain & Mind (OBAM) project.
+title: "[OBAM] Data request: "
+labels: ["OBAM", "Data"]
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to ask for a new dataset to be added to the **Open Targets PPP** as part of the **Open Brain & Mind (OBAM)** project.
+
+        Required fields are marked with a red asterisk. The other fields are optional, but each answer saves the data team a round of follow-up questions. If you don't know something yet, leave it blank: you can edit the issue later.
+
+  - type: markdown
+    attributes:
+      value: "## 📦 Dataset"
+
+  - type: input
+    id: dataset-name
+    attributes:
+      label: Dataset name
+      description: A short name for the dataset. Please add it to the issue title too.
+      placeholder: e.g. BigBrain molQTLs
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data-type
+    attributes:
+      label: Data type
+      description: Select all that apply.
+      multiple: true
+      options:
+        - GWAS summary statistics
+        - GWAS credible sets
+        - molQTL summary statistics
+        - molQTL credible sets
+        - Gene burden tests
+        - Other (describe under caveats)
+    validations:
+      required: true
+
+  - type: input
+    id: data-link
+    attributes:
+      label: Link to data
+      description: Where can the data be downloaded? (Zenodo, FTP, data portal, cloud bucket, …)
+      placeholder: https://zenodo.org/records/…
+    validations:
+      required: true
+
+  - type: input
+    id: reference
+    attributes:
+      label: Reference
+      description: Publication or pre-print describing the dataset. A DOI, PMID or URL all work. If it is unpublished, say so.
+      placeholder: "e.g. Réal, Kailash et al. 2025 (pre-print): https://pmc.ncbi.nlm.nih.gov/articles/PMC12486005/"
+
+  - type: markdown
+    attributes:
+      value: "## ⚖️ License and release"
+
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      description: We can only redistribute data whose license allows it. Choose *Not sure* if you haven't checked yet.
+      options:
+        - CC0 / public domain
+        - CC BY 4.0
+        - Other open license (details below)
+        - Restricted / data access agreement required
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: license-details
+    attributes:
+      label: License details
+      description: Link to the terms of use, and any conditions such as an embargo, attribution requirements or a non-commercial clause.
+      placeholder: https://…
+
+  - type: dropdown
+    id: release-target
+    attributes:
+      label: Release target
+      description: Should the data stay partner-only (PPP), or also go to the public Platform? Some evidence types can't easily be split between the two, so it helps to flag this early.
+      options:
+        - PPP only
+        - PPP and public Platform
+        - Not sure (needs discussion)
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "## 💡 Motivation"
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why should we add it?
+      description: Why is this dataset valuable for OBAM and the community?
+      placeholder: |
+        e.g.
+        - This is the largest brain-tissue molecular QTL resource to date
+        - It covers new psychiatric traits
+        - It is an important update for the community
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description for documentation
+      description: A short paragraph we can adapt for the Platform documentation. Cover what the dataset contains, how it was generated and any limitations.
+      placeholder: >-
+        e.g. The BigBrain dataset is the largest brain-tissue molecular QTL resource to date.
+        We utilised the brain tissue fine-mapping of molQTLs from BigBrain published by Réal, Kailash et al. 2025
+        (https://pmc.ncbi.nlm.nih.gov/articles/PMC12486005/), who provide eQTLs (covering 16,691 genes, 42,082 credible sets)
+        and Leafcutter splicing QTLs (covering 35,879 intron junctions, 68,808 credible sets).
+        The fine-mapping was run by the BigBrain authors using PolyFun + SuSiE on the European release.
+        BigBrain does not publish Bayes factors, so these credible sets colocalise by PIP-based methods only.
+
+  - type: markdown
+    attributes:
+      value: |
+        ## 🔬 Technical details
+        Optional. These answers decide how the data is processed, so even partial answers help.
+
+  - type: dropdown
+    id: data-provided
+    attributes:
+      label: What does the source provide?
+      description: >-
+        Select all that apply. Full summary statistics go through harmonisation, clumping and fine-mapping;
+        pre-computed credible sets can be ingested directly. Log Bayes factors are needed for Bayesian colocalisation (coloc);
+        without them, only PIP-based methods (eCAVIAR) can be used.
+      multiple: true
+      options:
+        - Full summary statistics
+        - Fine-mapped credible sets with PIPs
+        - Per-variant log Bayes factors
+        - Gene-level results (e.g. burden tests)
+        - Other (describe under caveats)
+
+  - type: dropdown
+    id: genome-build
+    attributes:
+      label: Genome build
+      options:
+        - GRCh38
+        - GRCh37
+        - Not sure
+
+  - type: input
+    id: ancestry-sample-size
+    attributes:
+      label: Ancestry and sample size
+      placeholder: e.g. European, 10,725 samples
+
+  - type: input
+    id: biosamples-traits
+    attributes:
+      label: Tissues, cell types or traits
+      description: For molQTLs, the tissues or cell types and the molecular traits. For GWAS and burden tests, the diseases or traits.
+      placeholder: e.g. brain tissue; gene expression (eQTL) and splicing (sQTL)
+
+  - type: markdown
+    attributes:
+      value: "## 🔁 Overlaps and caveats"
+
+  - type: dropdown
+    id: overlap
+    attributes:
+      label: Overlap with existing sources
+      description: >-
+        Is any of this data already in the Platform, eQTL Catalogue or GWAS Catalog?
+        Data that is already there may reach the Platform in a future release without a separate ingestion.
+      options:
+        - "No"
+        - Partially
+        - "Yes"
+        - Not sure
+
+  - type: textarea
+    id: caveats
+    attributes:
+      label: Caveats and notes
+      description: >-
+        Overlaps with eQTL Catalogue or other sources, known issues, quirks in the files, or anything else the team should know.
+        You can attach files (e.g. a data dictionary) by dragging them into this box.
+      placeholder: e.g. Some samples overlap with a study already in eQTL Catalogue; the effect allele is not documented in the README.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have [searched existing issues](https://github.com/opentargets/issues/issues) to make sure this dataset hasn't already been requested.
+          required: true
