@@ -1,0 +1,12 @@
+# yamllint settings (see .pre-commit-config.yaml).
+#
+# Most rules only warn. The one that fails the check is `truthy`: GitHub reads
+# unquoted yes/no/on/off as booleans, which makes an issue form invalid.
+# For example, a dropdown option must be written `- "No"`, not `- No`.
+extends: relaxed
+
+rules:
+  line-length: disable
+  truthy:
+    level: error
+    check-keys: false  # allow the `on:` key in workflow files

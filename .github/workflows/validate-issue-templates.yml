@@ -1,0 +1,41 @@
+name: Validate issue templates
+
+# Runs the checks in .pre-commit-config.yaml when templates or their checks change.
+on:
+  pull_request:
+    paths:
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/workflows/validate-issue-templates.yml"
+      - ".pre-commit-config.yaml"
+      - ".yamllint.yml"
+  push:
+    branches: [master]
+    paths:
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/workflows/validate-issue-templates.yml"
+      - ".pre-commit-config.yaml"
+      - ".yamllint.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate issue templates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Install pre-commit
+        run: pip install pre-commit==4.7.0
+
+      - name: Run checks
+        run: pre-commit run --all-files --color always
