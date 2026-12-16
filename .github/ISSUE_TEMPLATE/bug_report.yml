@@ -1,0 +1,70 @@
+name: Bug report
+description: Create a report to help us improve
+labels: ["Bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! If you have a question rather than a bug, please ask on the [Open Targets Community](https://community.opentargets.org/) forum.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: location
+    attributes:
+      label: Where did you see it?
+      description: Select all that apply.
+      multiple: true
+      options:
+        - Platform website
+        - Partner Preview Platform (PPP)
+        - GraphQL API
+        - Data downloads
+        - Gentropy
+        - Other
+
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The page URL or API query where you saw the bug, if there is one.
+      placeholder: https://platform.opentargets.org/…
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behaviour
+      description: A clear and concise description of what happened. Screenshots help, and you can drag them into this box.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: A clear and concise description of what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: To reproduce
+      description: Steps to reproduce the behaviour. Leave this empty if it doesn't apply, for example for a problem in the data.
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Scroll down to '...'
+        4. See error
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that might help, such as your browser, the data release, or related issues.
